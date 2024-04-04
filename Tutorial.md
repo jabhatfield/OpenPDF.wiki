@@ -3,7 +3,7 @@
 ## 2. [Images](Images)
 ## 3. [Paragraphs](Paragraphs)
 ## 4. [Tables](Tables)
-## 5. [Header and Footer](Header-and-Footer-using-PdfPageEventHelper)
+## 5. [Header and Footer](Header-and-Footer)
 ## 6. [Signing PDF files](Signing)
 ## 7. [Text Extraction](Text-Extraction)
 ## 8. [Correct positioning of accents, DIN 91379, non-Latin scripts](Accents,-DIN-91379,-non-Latin-scripts)
