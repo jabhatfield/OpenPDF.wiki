@@ -1,16 +1,21 @@
 [OpenPDF Tutorial](Tutorial)
 
-Paragraphs example with OpenPDF: [Paragraphs.java](https://github.com/LibrePDF/OpenPDF/blob/master/pdf-toolbox/src/test/java/com/lowagie/examples/objects/Paragraphs.java)
+Create paragraphs of text with `Paragraph`, `Chunk` and `Phrase`.
+
+## Example
+
+The following example is taken from the [pdf-toolbox](https://github.com/LibrePDF/OpenPDF/blob/master/pdf-toolbox/src/test/java/com/lowagie/examples/objects/Paragraphs.java):
+
+1. Create a file named `Paragraphs.pdf` in the current directory.
+2. Write multiple paragraphs with various font sizes.
 
 ```java
-/**
- * Demonstrates some Paragraph functionality.
- */
-
 public class Paragraphs {
 
     /**
      * Demonstrates some Paragraph functionality.
+     *
+     * @param args no arguments needed here
      */
     public static void main(String[] args) {
 
@@ -34,26 +39,23 @@ public class Paragraphs {
             p1.add(new Chunk("You can add chunks "));
             p1.add(new Phrase("or you can add phrases. "));
             p1.add(new Phrase(
-                "Unless you change the leading with the method setLeading, the leading doesn't change if you add text with another leading. This can lead to some problems.",
-                FontFactory.getFont(FontFactory.HELVETICA, 18)));
+                    "Unless you change the leading with the method setLeading, the leading doesn't change if you add text with another leading. This can lead to some problems.",
+                    FontFactory.getFont(FontFactory.HELVETICA, 18)));
             document.add(p1);
             Paragraph p2 = new Paragraph(new Phrase(
                     "This is my second paragraph. ", FontFactory.getFont(
-                            FontFactory.HELVETICA, 12)));
+                    FontFactory.HELVETICA, 12)));
             p2.add("As you can see, it started on a new line.");
             document.add(p2);
             Paragraph p3 = new Paragraph("This is my third paragraph.",
                     FontFactory.getFont(FontFactory.HELVETICA, 12));
             document.add(p3);
-        } catch (DocumentException de) {
+        } catch (DocumentException | IOException de) {
             System.err.println(de.getMessage());
-        } catch (IOException ioe) {
-            System.err.println(ioe.getMessage());
         }
 
         // step 5: we close the document
         document.close();
     }
 }
-
 ```
