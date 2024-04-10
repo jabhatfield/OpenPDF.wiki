@@ -1,64 +1,16 @@
 [OpenPDF Tutorial](Tutorial)
 
-Text extraction example with OpenPDF:
+Extract text with `TextExtraction`.
 
-```java
-/**
- * Demonstrates some PdfTextExtractor functionality
- */
-public class TextExtraction {
-    public static void main(String[] args) {
+## Example
 
-        System.out.println("Text extraction");
+See
+[TextExtraction](https://github.com/LibrePDF/OpenPDF/blob/master/pdf-toolbox/src/test/java/com/lowagie/examples/objects/TextExtraction.java)
+in the
+[pdf-toolbox](https://github.com/LibrePDF/OpenPDF/tree/master/pdf-toolbox):
 
-        // step 1: create a document object
-        Document document = new Document();
-
-        // step 2: write some text to the document
-        ByteArrayOutputStream baos = writeTextToDocument(document);
-
-        try {
-            // step 3: extract the text
-            PdfReader reader = new PdfReader(baos.toByteArray());
-            PdfTextExtractor pdfTextExtractor = new PdfTextExtractor(reader);
-            System.out.println("Page 1 text: " + pdfTextExtractor.getTextFromPage(1));
-            System.out.println("Page 2 text: " + pdfTextExtractor.getTextFromPage(2));
-            System.out.println("Page 3 table cell text: " + pdfTextExtractor.getTextFromPage(3));
-
-        } catch (DocumentException | IOException de) {
-            System.err.println(de.getMessage());
-        }
-    }
-
-    private static ByteArrayOutputStream writeTextToDocument(Document document) {
-        ByteArrayOutputStream baos = null;
-        try {
-            baos = new ByteArrayOutputStream();
-            PdfWriter writer = PdfWriter.getInstance(document, baos);
-            document.open();
-            writer.getInfo().put(PdfName.CREATOR, new PdfString(Document.getVersion()));
-            document.add(new Paragraph("Text to extract"));
-
-            document.newPage();
-            document.add(new Paragraph("Text on page 2"));
-
-            document.newPage();
-            PdfPTable table = new PdfPTable(3);
-            table.addCell("Cell 1");
-            table.addCell("Cell 2");
-            table.addCell("Cell 3");
-            document.add(table);
-
-            document.close();
-
-            FileOutputStream fos = new FileOutputStream("TextExtraction.pdf");
-            fos.write(baos.toByteArray());
-            fos.close();
-
-        } catch (DocumentException | IOException de) {
-            System.err.println(de.getMessage());
-        }
-        return baos;
-    }
-}
-```
+1. Create a file named `TextExtraction.pdf` in the current directory.
+2. Write some paragraph text.
+3. Write a table with text in its cells.
+4. Extract and print the paragraph text.
+5. Extract and print the table cell text.
